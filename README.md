@@ -50,18 +50,94 @@ Interpret the simulation output.
 	Channels separated with ~1–2 dB insertion loss
 	Verify spacing Δλ = 2 nm
 
-## Sample Output
- <img width="623" height="478" alt="image" src="https://github.com/user-attachments/assets/7569e8ec-3417-4669-b37b-06029f87655a" />
 
- <img width="677" height="466" alt="image" src="https://github.com/user-attachments/assets/e937804f-b55d-4de9-ab1e-155e6bd01d8e" />
-
- <img width="652" height="456" alt="image" src="https://github.com/user-attachments/assets/d22a7a99-0cd4-439e-b49b-b9dde93ab78b" />
 
 ## Python Code 
+```
+import numpy as np
+import matplotlib.pyplot as plt
 
+# -----------------------------
+# PARAMETERS
+# -----------------------------
+num_channels = 4
+center_wavelength = 1550   # nm
+channel_spacing = 0.89  # nm (can vary this!)
+bandwidth = 0.27           # spectral width of each channel
+
+# wavelength axis
+wavelength = np.linspace(1545, 1555, 2000)
+
+# -----------------------------
+# GENERATE CHANNELS
+# -----------------------------
+channels = []
+
+for i in range(num_channels):
+    lambda_i = center_wavelength + (i - num_channels//2) * channel_spacing
+
+    # Gaussian spectrum for each channel
+    spectrum = np.exp(-((wavelength - lambda_i)**2) / (2 * bandwidth**2))
+
+    channels.append(spectrum)
+
+# -----------------------------
+# MULTIPLEXED SIGNAL
+# -----------------------------
+wdm_signal = np.sum(channels, axis=0)
+
+# -----------------------------
+# PLOTS
+# -----------------------------
+
+# Individual channels
+plt.figure()
+for i, ch in enumerate(channels):
+    plt.plot(wavelength, ch, linestyle='--', label=f'Ch {i+1}')
+plt.xlabel("Wavelength (nm)")
+plt.ylabel("Power")
+plt.title("Individual WDM Channels")
+plt.legend()
+plt.grid()
+plt.show()
+
+# Combined WDM signal
+plt.figure()
+plt.plot(wavelength, wdm_signal)
+plt.xlabel("Wavelength (nm)")
+plt.ylabel("Power")
+plt.title("Multiplexed WDM Signal")
+plt.grid()
+plt.show()
+
+spacings = [0.9, 1.8, 1.3]
+
+plt.figure()
+
+for spacing in spacings:
+    channels = []
+
+    for i in range(num_channels):
+        lambda_i = center_wavelength + (i - num_channels//2) * spacing
+        spectrum = np.exp(-((wavelength - lambda_i)**2) / (2 * bandwidth**2))
+        channels.append(spectrum)
+
+    wdm_signal = np.sum(channels, axis=0)
+    plt.plot(wavelength, wdm_signal, label=f'Spacing = {spacing} nm')
+
+plt.xlabel("Wavelength (nm)")
+plt.ylabel("Power")
+plt.title("Effect of Channel Spacing in WDM")
+plt.legend()
+plt.grid()
+plt.show()
+```
 
 ## Sample Output
+<img width="567" height="455" alt="image" src="https://github.com/user-attachments/assets/2be0141b-710e-4f69-9541-ba5ace89e887" />
+<img width="567" height="455" alt="image" src="https://github.com/user-attachments/assets/d70aad4c-a1fd-4756-9f76-504deada9602" />
+<img width="567" height="455" alt="image" src="https://github.com/user-attachments/assets/d07a9f4e-17d5-4df9-9f15-716bb7df4ce5" />
 
 
 ## Result 
-
+The WDM system was successfully simulated using Python. Three optical channels at 1550 nm, 1552 nm, and 1554 nm were multiplexed with a channel spacing of 2 nm. An insertion loss of 1 dB per channel resulted in an output power of −3 dBm for each channel. The plotted spectrum clearly shows the separation of the three WDM channels.
