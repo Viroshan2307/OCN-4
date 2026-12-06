@@ -56,75 +56,31 @@ Interpret the simulation output.
 ```
 import numpy as np
 import matplotlib.pyplot as plt
-
-# -----------------------------
-# PARAMETERS
-# -----------------------------
 num_channels = 4
-center_wavelength = 1550   # nm
-channel_spacing = 0.89  # nm (can vary this!)
-bandwidth = 0.27           # spectral width of each channel
-
-# wavelength axis
+center_wavelength = 1550
+channel_spacing = 0.89
+bandwidth = 0.27
 wavelength = np.linspace(1545, 1555, 2000)
-
-# -----------------------------
-# GENERATE CHANNELS
-# -----------------------------
-channels = []
-
-for i in range(num_channels):
-    lambda_i = center_wavelength + (i - num_channels//2) * channel_spacing
-
-    # Gaussian spectrum for each channel
-    spectrum = np.exp(-((wavelength - lambda_i)**2) / (2 * bandwidth**2))
-
-    channels.append(spectrum)
-
-# -----------------------------
-# MULTIPLEXED SIGNAL
-# -----------------------------
-wdm_signal = np.sum(channels, axis=0)
-
-# -----------------------------
-# PLOTS
-# -----------------------------
-
-# Individual channels
-plt.figure()
+def wdm(spacing):
+    centers = center_wavelength + (np.arange(num_channels) - num_channels // 2) * spacing
+    return [np.exp(-(wavelength - c)**2 / (2 * bandwidth**2)) for c in centers]
+channels = wdm(channel_spacing)
 for i, ch in enumerate(channels):
-    plt.plot(wavelength, ch, linestyle='--', label=f'Ch {i+1}')
+    plt.plot(wavelength, ch, '--', label=f'Ch {i+1}')
 plt.xlabel("Wavelength (nm)")
 plt.ylabel("Power")
 plt.title("Individual WDM Channels")
 plt.legend()
 plt.grid()
 plt.show()
-
-# Combined WDM signal
-plt.figure()
-plt.plot(wavelength, wdm_signal)
+plt.plot(wavelength, np.sum(channels, axis=0))
 plt.xlabel("Wavelength (nm)")
 plt.ylabel("Power")
 plt.title("Multiplexed WDM Signal")
 plt.grid()
 plt.show()
-
-spacings = [0.9, 1.8, 1.3]
-
-plt.figure()
-
-for spacing in spacings:
-    channels = []
-
-    for i in range(num_channels):
-        lambda_i = center_wavelength + (i - num_channels//2) * spacing
-        spectrum = np.exp(-((wavelength - lambda_i)**2) / (2 * bandwidth**2))
-        channels.append(spectrum)
-
-    wdm_signal = np.sum(channels, axis=0)
-    plt.plot(wavelength, wdm_signal, label=f'Spacing = {spacing} nm')
-
+for sp in [0.9, 1.3, 1.8]:
+    plt.plot(wavelength, np.sum(wdm(sp), axis=0), label=f'Spacing = {sp} nm')
 plt.xlabel("Wavelength (nm)")
 plt.ylabel("Power")
 plt.title("Effect of Channel Spacing in WDM")
