@@ -89,7 +89,7 @@ plt.grid()
 plt.show()
 ```
 
-## Sample Output
+##  Output
 <img width="899" height="820" alt="image" src="https://github.com/user-attachments/assets/6851a735-f18c-4b9c-b242-bc19fba8c4c1" />
 
 <img width="567" height="455" alt="image" src="https://github.com/user-attachments/assets/2be0141b-710e-4f69-9541-ba5ace89e887" />
