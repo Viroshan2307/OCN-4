@@ -90,6 +90,8 @@ plt.show()
 ```
 
 ## Sample Output
+<img width="899" height="820" alt="image" src="https://github.com/user-attachments/assets/6851a735-f18c-4b9c-b242-bc19fba8c4c1" />
+
 <img width="567" height="455" alt="image" src="https://github.com/user-attachments/assets/2be0141b-710e-4f69-9541-ba5ace89e887" />
 <img width="567" height="455" alt="image" src="https://github.com/user-attachments/assets/d70aad4c-a1fd-4756-9f76-504deada9602" />
 <img width="567" height="455" alt="image" src="https://github.com/user-attachments/assets/d07a9f4e-17d5-4df9-9f15-716bb7df4ce5" />
